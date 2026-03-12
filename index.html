@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球旅游景点推荐 | Travel Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🌍 全球旅游景点推荐</h1>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#destinations" class="nav-link">景点列表</a>
+                <a href="#about" class="nav-link">关于</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>探索世界的美丽</h2>
+                <p>发现全球 300+ 个最令人惊叹的旅游目的地</p>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索景点、国家或地区...">
+                    <button id="searchBtn" class="btn-primary">搜索</button>
+                </div>
+                <div class="filters">
+                    <select id="continentFilter" class="filter-select">
+                        <option value="">全部大洲</option>
+                        <option value="亚洲">亚洲</option>
+                        <option value="欧洲">欧洲</option>
+                        <option value="北美洲">北美洲</option>
+                        <option value="南美洲">南美洲</option>
+                        <option value="非洲">非洲</option>
+                        <option value="大洋洲">大洋洲</option>
+                        <option value="南极洲">南极洲</option>
+                    </select>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">全部类型</option>
+                        <option value="自然景观">自然景观</option>
+                        <option value="历史古迹">历史古迹</option>
+                        <option value="城市地标">城市地标</option>
+                        <option value="海滩度假">海滩度假</option>
+                        <option value="文化体验">文化体验</option>
+                        <option value="冒险活动">冒险活动</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalDestinations">0</span>
+                    <span class="stat-label">景点总数</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCountries">0</span>
+                    <span class="stat-label">覆盖国家</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="totalContinents">0</span>
+                    <span class="stat-label">大洲</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">景点类型</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Section -->
+        <section id="destinations" class="destinations">
+            <div class="container">
+                <h2 class="section-title">热门景点</h2>
+                <div id="destinationsGrid" class="destinations-grid">
+                    <!-- 景点卡片将通过 JavaScript 动态加载 -->
+                </div>
+                <div id="loadMore" class="load-more">
+                    <button class="btn-secondary">加载更多</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">关于我们</h2>
+                <div class="about-content">
+                    <p>这个网站收录了全球 300+ 个最著名的旅游景点，涵盖七大洲、200+ 个国家和地区。</p>
+                    <p>无论你喜欢自然风光、历史古迹、城市探索还是海滩度假，都能在这里找到灵感。</p>
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-icon">🏔️</span>
+                            <h3>自然景观</h3>
+                            <p>壮丽的山脉、湖泊、瀑布和自然保护区</p>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🏛️</span>
+                            <h3>历史古迹</h3>
+                            <p>古老的文明遗址、城堡和历史建筑</p>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🏙️</span>
+                            <h3>城市地标</h3>
+                            <p>现代都市的标志性建筑和景点</p>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🏖️</span>
+                            <h3>海滩度假</h3>
+                            <p>阳光、沙滩和清澈的海水</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 全球旅游景点推荐 | Powered by GitHub Pages</p>
+            <p>数据来源：公开旅游信息 | 本网站仅供学习和参考</p>
+        </div>
+    </footer>
+
+    <!-- Modal for destination details -->
+    <div id="destinationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="data/destinations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
